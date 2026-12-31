@@ -13,13 +13,13 @@ pub use canonical::marshal as canonical_marshal;
 pub use client::{GatewayClient, TalosError};
 pub use identity::Identity;
 
-pub const SDK_VERSION: &str = "1.0.0";
+pub const SDK_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const SUPPORTED_PROTOCOL_RANGE: (&str, &str) = ("1.0", "1.x");
 pub const CONTRACT_MANIFEST_HASH: &str = "3gi_Ti6G17oMQabjDlVUXcfBqOjN4HswNdD4Lu0uyyI";
 
 /// Talos SDK Entry Point
 pub fn version() -> &'static str {
-    env!("CARGO_PKG_VERSION")
+    SDK_VERSION
 }
 
 #[cfg(test)]
@@ -31,7 +31,8 @@ mod tests {
 
     #[test]
     fn exports_pinned_sdk_version_metadata() {
-        assert_eq!(SDK_VERSION, "1.0.0");
+        assert_eq!(SDK_VERSION, env!("CARGO_PKG_VERSION"));
+        assert_eq!(super::version(), SDK_VERSION);
         assert_eq!(SUPPORTED_PROTOCOL_RANGE, ("1.0", "1.x"));
     }
 

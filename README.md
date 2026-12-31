@@ -23,3 +23,5 @@ The crate root exports `SDK_VERSION`, `SUPPORTED_PROTOCOL_RANGE`, and `CONTRACT_
 ## License
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+`talos_sdk::SDK_VERSION` and `talos_sdk::version()` report the Cargo package version. Use `SUPPORTED_PROTOCOL_RANGE` for protocol compatibility.
